@@ -1,0 +1,16 @@
+tickers: ["AAPL", "MSFT"]
+pecnet_target_col: "y"
+pecnet_feature_cols: ["Open", "High", "Low", "Volume"]
+test_horizon: 30
+pecnet_preprocess_params:   # DataPreprocessor parametreleri
+  sampling_periods: [1, 2, 4]
+  sampling_statistics: ["mean", "std"]
+  sequence_size: 4
+  error_sequence_size: 8
+  wavelet_type: "haar"
+  scale_factor: 1.3
+  normalization_type: null
+  target_normalization_type: "window_mean"
+  conjoincy: false
+  test_ratio: 0.05
+

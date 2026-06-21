@@ -1,0 +1,13 @@
+bronze_yahoo_daily:
+  type: kedro_datasets.pandas.SQLQueryDataset
+  sql: >
+    SELECT date AS Date, symbol AS unique_id, open AS Open, high AS High, 
+           low AS Low, close AS y, volume AS Volume 
+    FROM bronze.yahoo_daily 
+    WHERE symbol IN ('MSFT', 'AAPL') ORDER BY symbol ASC, date ASC
+  credentials: db_credentials 
+
+
+train_data:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/train_data.parquet

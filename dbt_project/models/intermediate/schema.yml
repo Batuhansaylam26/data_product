@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: set_indicators 
+    
+    description: "Setting the technical indicators."
+    columns:
+      - name: RSI
+        description: "Must be between 0 and 100 & with 14 days period"
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0 and RSI <= 100"
+
+      - name: SMA_Short
+        description: "Simple Moving Average of close price with 20 days period"
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+      - name: SMA_Long
+        description: "Simple Moving Average of close price with 50 days period"
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+      - name: Vol_SMA
+        description: "Simple Moving Average of volume with 20 days period"
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+      - name: Range_high_price
+        description: "Resistance points"
+
+      - name: Range_low_price
+        description: "Support points"
+
+      - name: ADX
+        description: "Strength of trend"
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0 and ADX <=100"
+  - name: set_conditions
+    description: "Setting conditions for conventional (gap) methods"
+    columns:
+      - name: gap_up
+        description: "Gap Up"
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: gap_down
+        description: "Gap down"
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: exhaustion_gap_up
+        description: "Exhaustion Gap Up"
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: exhaustion_gap_down
+        description: "Exhaustion Gap Down"
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: high_vol
+        description: "If Volume >= 1.5* Volume Sm, then 1. Otherwise 0."
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: extreme_vol
+        description: "If Volume >= 2* Volume Sma, then 1. Otherwise 0."
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: breakout_up
+        description: "Breakout Up"
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: breakout_down
+        description: "Breakout Down"
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: consolidation
+        description: "Sideway trend"
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: uptrend
+        description: "Bullish"
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: downtrend
+        description: "Bearish"
+        tests:
+          - accepted_values: { values: [true, false] }
+
+      - name: overbought
+        description: "If RSI >70, then 1. Otherwise 0."
+        tests:
+          - accepted_values: { values: [true, false] }
+
+
+      - name: oversold
+        description: "If RSI <30, then 1. Otherwise 0."
+        tests:
+          - accepted_values: { values: [true, false] }
+
+
+      

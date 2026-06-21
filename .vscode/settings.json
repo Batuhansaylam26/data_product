@@ -1,0 +1,5 @@
+{
+    "dbt.dbtPythonPathOverride": "/usr/local/bin/dbt",
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "kedro.kedroProjectPath": "/workspaces/data_product/finance-ml"
+}

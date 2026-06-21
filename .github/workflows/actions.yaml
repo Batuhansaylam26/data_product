@@ -1,0 +1,6 @@
+name: data-pipeline
+on: [push]
+
+jobs:
+  build-pipeline
+  runs-on: 

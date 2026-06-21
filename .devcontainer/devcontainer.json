@@ -1,0 +1,35 @@
+{
+  "name": "api_check",
+  "image": "python:3.12.12-slim-trixie",
+
+  // Ortam değişkenleri: dışarıdaki MySQL, MinIO ve MLflow sunucusuna bağlanmak için
+  "containerEnv": {
+    // MLflow sunucusunun adresi (aşağıdaki notlara bakın)
+    "MLFLOW_TRACKING_URI": "http://host.docker.internal:5001",
+    "MLFLOW_S3_ENDPOINT_URL": "http://host.docker.internal:9000",
+    "AWS_ACCESS_KEY_ID": "admin",
+    "AWS_SECRET_ACCESS_KEY": "admin1234"
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "innoverio.vscode-dbt-power-user"
+      ]
+    }
+  },
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  // Gerekli sistem ve Python paketlerini kur
+  "postCreateCommand": "apt-get update && apt-get install -y postgresql-client && pip install --upgrade pip && pip install seaborn PyWavelets ipykernel mlflavors statsforecast duckdb boto3 duckdb-engine polars pandas sqlalchemy kedro-datasets[pandas] kedro psycopg2-binary dbt-core dbt-postgres duckdb mlflow optuna scikit-learn tqdm mlforecast pymysql",
+
+  // İsteğe bağlı: DuckDB dosyasının bulunduğu dizini mount etme (host'taki path'i kendi path'inizle değiştirin)
+  "mounts": [
+    "source=${localWorkspaceFolder}/db,target=/workspaces/db,type=bind"
+  ]
+}

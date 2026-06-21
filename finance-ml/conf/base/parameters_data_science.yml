@@ -1,0 +1,75 @@
+# conf/base/parameters_data_science.yml
+db_path: "/workspaces/data_product/db/finance.duckdb"
+
+
+mlforecast:
+  n_windows: 5
+
+
+random_state: 42
+
+validation_horizon: 30
+
+
+
+optuna:
+  study_kwargs:
+    storage: "postgresql+psycopg2://optuna:optuna1234@host.docker.internal:5434/optuna_db"
+  optimize_kwargs:
+    n_jobs: 10
+    show_progress_bar: true
+  n_trials: 1
+
+
+
+pecnet_hyperparams:
+  seed: 42
+  learning_rate: 0.001
+  epoch_size: 50
+  batch_size: 24
+  hidden_units_sizes: [32, 64, 32, 16]
+
+
+
+statsforecast:
+  freq: 1
+  horizon: 24
+  conformal_n_windows: 5
+
+  models:
+    - alias: AutoARIMA
+      class_name: AutoARIMA
+      kwargs: {}
+
+    - alias: AutoETS
+      class_name: AutoETS
+      kwargs: {}
+
+
+
+    - alias: AutoCES
+      class_name: AutoCES
+      kwargs: {}
+
+
+    - alias: AR
+      class_name: AutoRegressive
+      kwargs:
+        include_mean: true
+
+
+
+
+
+metrics_path_list:
+  - utilsforecast.losses.mae
+  - utilsforecast.losses.mse
+  - utilsforecast.losses.rmse
+  - utilsforecast.losses.smape
+  - utilsforecast.losses.mape
+
+
+levels:
+  - 90
+  - 95
+

@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: set_strategy
+    description: "Gap Strategy"
+    columns:
+      - name: Gap_Type
+        description: "The label by labeling convulational methods."
+        tests:
+          - not_null  
+          - accepted_values:
+              values:
+                - 'Breakaway Up'
+                - 'Breakaway Down'
+                - 'Exhaustion Up'
+                - 'Exhaustion Down'
+                - 'Runaway Up'
+                - 'Runaway Down'
+                - 'Common Up'
+                - 'Common Down'
+                - 'None'
+              quote: true  

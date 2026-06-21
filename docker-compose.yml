@@ -1,0 +1,81 @@
+version: "3.8"
+
+services:
+  postgres-mlflow:
+    image: postgres:16
+    container_name: mlflow_postgres
+    environment:
+      POSTGRES_USER: mlflow
+      POSTGRES_PASSWORD: mlflow1234
+      POSTGRES_DB: mlflow_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - mlflow_postgres_data:/var/lib/postgresql/data
+
+  postgres-optuna:
+    image: postgres:16
+    container_name: optuna_postgres
+    environment:
+      POSTGRES_USER: optuna
+      POSTGRES_PASSWORD: optuna1234
+      POSTGRES_DB: optuna_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - optuna_postgres_data:/var/lib/postgresql/data
+
+  minio:
+    image: minio/minio
+    container_name: mlflow_minio
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: admin1234
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  create-bucket:
+    image: minio/mc
+    container_name: mlflow_create_bucket
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      sleep 5;
+      mc alias set myminio http://minio:9000 admin admin1234;
+      mc mb -p myminio/mlflow-bucket || true;
+      mc mb -p myminio/optuna-bucket || true;
+      mc ls myminio;
+      exit 0;
+      "
+
+  mlflow:
+    image: python:3.12-slim
+    container_name: mlflow_server
+    depends_on:
+      - postgres-mlflow
+      - minio
+      - create-bucket
+    ports:
+      - "5001:5001"
+    environment:
+      MLFLOW_S3_ENDPOINT_URL: "http://minio:9000"
+      AWS_ACCESS_KEY_ID: "admin"
+      AWS_SECRET_ACCESS_KEY: "admin1234"
+    command: >
+      sh -c "pip install mlflow psycopg2-binary boto3 &&
+      mlflow server
+      --backend-store-uri postgresql+psycopg2://mlflow:mlflow1234@postgres-mlflow:5432/mlflow_db
+      --default-artifact-root s3://mlflow-bucket
+      --host 0.0.0.0
+      --port 5001
+      --allowed-hosts 'host.docker.internal:5001,localhost:*,127.0.0.1:*,mlflow,mlflow_server'"
+
+volumes:
+  mlflow_postgres_data:
+  optuna_postgres_data:
+  minio_data:
